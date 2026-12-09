@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1d3a">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+ <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
   <title>M.S. Classes | Learn with Confidence</title>
   <meta name="description" content="M.S. Classes, Adarsh Nagar, Jabalpur — coaching for Classes 1–10 and 11–12 Physics, Maths and Applied Maths.">
   <style>
@@ -48,6 +48,18 @@
     .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-panel{padding:26px;border-radius:16px;background:var(--pale)}
     footer{background:#07152b;color:#d8e1ef;padding:28px 0;text-align:center;font-size:.9rem}
     .wa{position:fixed;right:18px;bottom:18px;background:#168b55;color:white;padding:12px 17px;border-radius:50px;font-weight:800;box-shadow:0 8px 24px #0003;z-index:12}
+
+    .admin-wrap{background:#f3f6fb;border:1px solid #dce5f1;border-radius:20px;padding:24px;margin-top:26px}
+    .admin-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .stat{background:white;border:1px solid #e1e8f1;border-radius:13px;padding:16px}.stat b{display:block;font-size:1.7rem;color:#0b1d3a}
+    .admin-panel{background:#fff;border:1px solid #e1e8f1;border-radius:14px;padding:18px;margin-top:16px}
+    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-form label{margin:0}.admin-form .full{grid-column:1/-1}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-btn{border:0;border-radius:9px;padding:10px 14px;background:#102a56;color:white;font-weight:800;cursor:pointer}.admin-btn.alt{background:#e8eef7;color:#102a56}.admin-btn.danger{background:#a52b35;color:white}
+    .table-scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}th,td{text-align:left;padding:10px;border-bottom:1px solid #e7edf4;font-size:.9rem}th{background:#f3f6fb;color:#102a56}
+    .admin-hidden{display:none!important}.status-pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:800}.present{background:#e4f6eb;color:#17643b}.absent{background:#fde8e8;color:#a52b35}
+    @media(max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-form{grid-template-columns:1fr}.admin-form .full{grid-column:auto}.admin-wrap{padding:14px}}
+
     @media(max-width:760px){.hero-grid,.portal,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}.menu{display:block}.nav.open nav{display:flex}.hero{padding:65px 0}.hero-card{max-width:500px}}
   </style>
 </head>
@@ -58,7 +70,7 @@
     <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
     <nav>
       <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a>
-      <a href="#features">Why Us</a><a href="#portal">Student Portal</a><a href="#contact">Contact</a>
+      <a href="#features">Why Us</a><a href="#portal">Student Portal</a><a href="#admin">Admin Records</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -144,6 +156,50 @@
     </div>
   </section>
 
+
+  <section class="soft" id="admin">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Private management</div><h2>Admin • Student Records & Attendance</h2><p>Maintain student profiles and mark daily attendance from your admin device.</p></div>
+      <div class="admin-wrap">
+        <div id="adminLoginBox">
+          <h3 style="margin-top:0;color:var(--navy)">Admin access</h3>
+          <p class="small">First time? Create an admin PIN on this device. Later, use the same PIN to open records.</p>
+          <label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Enter / create PIN" autocomplete="current-password">
+          <div class="admin-actions"><button class="admin-btn" id="adminEnter">Continue</button></div>
+          <p class="notice">Important: this starter version stores records only in this browser on this device. It is not cloud-synced and the PIN is not a substitute for secure server login. Do not enter highly sensitive student information until secure sign-in and database storage are connected.</p>
+          <p id="adminLoginMsg" class="small" role="status"></p>
+        </div>
+        <div id="adminApp" class="admin-hidden">
+          <div class="admin-head"><div><h3 style="margin:0;color:var(--navy)">Admin dashboard</h3><span class="small">Student register and daily attendance</span></div><div class="admin-actions"><button class="admin-btn alt" id="exportBackup">Download backup</button><button class="admin-btn alt" id="exportCsv">Export students CSV</button><button class="admin-btn danger" id="adminExit">Lock</button></div></div>
+          <div class="admin-grid"><div class="stat"><span class="small">Total students</span><b id="totalStudents">0</b></div><div class="stat"><span class="small">Active students</span><b id="activeStudents">0</b></div><div class="stat"><span class="small">Present today</span><b id="presentToday">0</b></div></div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Add / Update Student</h3>
+            <form id="studentForm" class="admin-form">
+              <label>Student name<input id="sName" required placeholder="Full name"></label>
+              <label>Class<input id="sClass" required placeholder="e.g. 8th / 11th"></label>
+              <label>Parent name<input id="sParent" placeholder="Parent / guardian"></label>
+              <label>Parent mobile<input id="sPhone" type="tel" placeholder="Mobile number"></label>
+              <label>Gmail (optional)<input id="sEmail" type="email" placeholder="student@gmail.com"></label>
+              <label>Admission date<input id="sAdmission" type="date"></label>
+              <label>Status<select id="sStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+              <label class="full">Address (optional)<input id="sAddress" placeholder="Address"></label>
+              <div class="full admin-actions"><button class="admin-btn" type="submit" id="saveStudent">Save student</button><button class="admin-btn alt" type="button" id="clearStudent">Clear form</button></div>
+            </form>
+            <p class="small" id="studentFormMsg" role="status"></p>
+          </div>
+          <div class="admin-panel"><h3 style="margin:0 0 10px;color:var(--navy)">Student register</h3><input id="studentSearch" placeholder="Search by name, ID or class"><div class="table-scroll"><table><thead><tr><th>ID</th><th>Student</th><th>Class</th><th>Parent / Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Mark daily attendance</h3>
+            <div class="admin-form"><label>Date<input type="date" id="attendanceDate"></label><label>Class<select id="attendanceClass"><option value="all">All classes</option></select></label></div>
+            <div class="table-scroll"><table><thead><tr><th>Student</th><th>Class</th><th>Attendance</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+            <div class="admin-actions"><button class="admin-btn" id="saveAttendance">Save attendance</button></div><p id="attendanceMsg" class="small" role="status"></p>
+          </div>
+          <div class="admin-panel"><h3 style="margin:0 0 12px;color:var(--navy)">Attendance report</h3><div class="admin-form"><label>From date<input type="date" id="reportFrom"></label><label>To date<input type="date" id="reportTo"></label><label>Student<select id="reportStudent"><option value="all">All students</option></select></label></div><div class="admin-actions"><button class="admin-btn alt" id="makeReport">Show report</button><button class="admin-btn alt" id="exportAttendance">Download attendance CSV</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let's plan your learning journey</h2><p>Contact M.S. Classes for course details and admission enquiries.</p></div>
@@ -175,5 +231,37 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+(()=>{
+ const DBKEY='msclasses_admin_records_v1', PINKEY='msclasses_admin_pin_v1';
+ const $=id=>document.getElementById(id); let editingId=null;
+ const today=()=>new Date().toLocaleDateString('en-CA');
+ const read=()=>{try{return JSON.parse(localStorage.getItem(DBKEY))||{students:[],attendance:[]}}catch(e){return {students:[],attendance:[]}}};
+ const write=d=>localStorage.setItem(DBKEY,JSON.stringify(d));
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const download=(name,content,type)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)};
+ const csv=rows=>rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ function refresh(){const d=read(),active=d.students.filter(s=>s.status==='Active'),date=$('attendanceDate').value||today(),todayRows=d.attendance.filter(a=>a.date===date);$('totalStudents').textContent=d.students.length;$('activeStudents').textContent=active.length;$('presentToday').textContent=todayRows.filter(a=>a.status==='Present').length;
+  const q=$('studentSearch').value.toLowerCase();$('studentRows').innerHTML=d.students.filter(s=>(s.name+' '+s.id+' '+s.className).toLowerCase().includes(q)).map(s=>`<tr><td>${safe(s.id)}</td><td>${safe(s.name)}</td><td>${safe(s.className)}</td><td>${safe(s.parent)}<br>${safe(s.phone)}</td><td>${safe(s.status)}</td><td><button class="admin-btn alt" data-edit="${safe(s.id)}">Edit</button> <button class="admin-btn danger" data-delete="${safe(s.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No students added yet.</td></tr>';
+  const classes=[...new Set(d.students.map(s=>s.className).filter(Boolean))].sort();const old=$('attendanceClass').value;$('attendanceClass').innerHTML='<option value="all">All classes</option>'+classes.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join('');if(classes.includes(old))$('attendanceClass').value=old;
+  const oldStudent=$('reportStudent').value;$('reportStudent').innerHTML='<option value="all">All students</option>'+d.students.map(s=>`<option value="${safe(s.id)}">${safe(s.name)} (${safe(s.id)})</option>`).join('');$('reportStudent').value=oldStudent||'all';
+  const cls=$('attendanceClass').value;const filtered=active.filter(s=>cls==='all'||s.className===cls);$('attendanceRows').innerHTML=filtered.map(s=>{const a=d.attendance.find(x=>x.studentId===s.id&&x.date===date);return `<tr><td>${safe(s.name)}</td><td>${safe(s.className)}</td><td><select data-att="${safe(s.id)}"><option value="">Not marked</option><option ${a?.status==='Present'?'selected':''}>Present</option><option ${a?.status==='Absent'?'selected':''}>Absent</option></select></td></tr>`}).join('')||'<tr><td colspan="3">No active students in this class. Add students first.</td></tr>';
+ }
+ function clearForm(){editingId=null;$('studentForm').reset();$('sAdmission').value=today();$('saveStudent').textContent='Save student'}
+ $('adminEnter').addEventListener('click',()=>{const pin=$('adminPin').value.trim(),saved=localStorage.getItem(PINKEY);if(!pin){$('adminLoginMsg').textContent='Please enter a PIN.';return}if(!saved){if(pin.length<6){$('adminLoginMsg').textContent='Please create a PIN of at least 6 characters.';return}localStorage.setItem(PINKEY,pin);$('adminLoginMsg').textContent='PIN created on this device.'}else if(pin!==saved){$('adminLoginMsg').textContent='Incorrect PIN. Try again.';return}$('adminLoginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');$('adminPin').value='';$('attendanceDate').value=today();$('sAdmission').value=today();refresh()});
+ $('adminExit').addEventListener('click',()=>{$('adminApp').classList.add('admin-hidden');$('adminLoginBox').classList.remove('admin-hidden');clearForm()});
+ $('studentForm').addEventListener('submit',e=>{e.preventDefault();const d=read(),record={id:editingId||('MS'+Date.now().toString().slice(-7)),name:$('sName').value.trim(),className:$('sClass').value.trim(),parent:$('sParent').value.trim(),phone:$('sPhone').value.trim(),email:$('sEmail').value.trim(),admission:$('sAdmission').value,status:$('sStatus').value,address:$('sAddress').value.trim()};if(editingId){d.students=d.students.map(s=>s.id===editingId?record:s)}else d.students.push(record);write(d);$('studentFormMsg').textContent='Student record saved.';clearForm();refresh()});
+ $('clearStudent').addEventListener('click',clearForm);$('studentSearch').addEventListener('input',refresh);$('attendanceClass').addEventListener('change',refresh);$('attendanceDate').addEventListener('change',refresh);
+ $('studentRows').addEventListener('click',e=>{const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;const d=read(),s=d.students.find(x=>x.id===id);if(e.target.dataset.edit){editingId=id;$('sName').value=s.name;$('sClass').value=s.className;$('sParent').value=s.parent;$('sPhone').value=s.phone;$('sEmail').value=s.email;$('sAdmission').value=s.admission;$('sStatus').value=s.status;$('sAddress').value=s.address;$('saveStudent').textContent='Update student';window.scrollTo({top:$('studentForm').getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'})}else if(confirm('Delete this student and their attendance history?')){d.students=d.students.filter(x=>x.id!==id);d.attendance=d.attendance.filter(x=>x.studentId!==id);write(d);refresh()}});
+ $('saveAttendance').addEventListener('click',()=>{const d=read(),date=$('attendanceDate').value;if(!date){$('attendanceMsg').textContent='Please select a date.';return}document.querySelectorAll('[data-att]').forEach(el=>{const id=el.dataset.att;d.attendance=d.attendance.filter(a=>!(a.studentId===id&&a.date===date));if(el.value)d.attendance.push({studentId:id,date,status:el.value})});write(d);$('attendanceMsg').textContent='Attendance saved for '+date+'.';refresh()});
+ $('makeReport').addEventListener('click',()=>{const d=read(),from=$('reportFrom').value,to=$('reportTo').value,id=$('reportStudent').value;const rows=d.attendance.filter(a=>(!from||a.date>=from)&&(!to||a.date<=to)&&(id==='all'||a.studentId===id)).sort((a,b)=>b.date.localeCompare(a.date));$('reportRows').innerHTML=rows.map(a=>{const s=d.students.find(x=>x.id===a.studentId)||{};return `<tr><td>${safe(a.date)}</td><td>${safe(s.name||'Deleted student')}</td><td>${safe(s.className||'')}</td><td><span class="status-pill ${a.status==='Present'?'present':'absent'}">${safe(a.status)}</span></td></tr>`}).join('')||'<tr><td colspan="4">No attendance records for this filter.</td></tr>'});
+ $('exportCsv').addEventListener('click',()=>{const d=read();download('MS-Classes-Students.csv',csv([['ID','Name','Class','Parent','Phone','Email','Admission','Status','Address'],...d.students.map(s=>[s.id,s.name,s.className,s.parent,s.phone,s.email,s.admission,s.status,s.address])]),'text/csv')});
+ $('exportAttendance').addEventListener('click',()=>{const d=read();download('MS-Classes-Attendance.csv',csv([['Date','Student ID','Student','Class','Status'],...d.attendance.map(a=>{const s=d.students.find(x=>x.id===a.studentId)||{};return [a.date,a.studentId,s.name,s.className,a.status]})]),'text/csv')});
+ $('exportBackup').addEventListener('click',()=>download('MS-Classes-Records-Backup.json',JSON.stringify(read(),null,2),'application/json'));
+ clearForm();
+})();
+</script>
+
 </body>
 </html>
