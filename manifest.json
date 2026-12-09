@@ -1,0 +1,12 @@
+
+{
+  "name": "M.S. Classes",
+  "short_name": "MS Classes",
+  "description": "M.S. Classes Student Learning App",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#102A56"
+}
