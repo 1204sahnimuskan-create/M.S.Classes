@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1d3a">
+ <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
   <title>M.S. Classes | Learn with Confidence</title>
   <meta name="description" content="M.S. Classes, Adarsh Nagar, Jabalpur — coaching for Classes 1–10 and 11–12 Physics, Maths and Applied Maths.">
   <link rel="manifest" href="./manifest.json">
@@ -168,6 +171,13 @@
   });
   <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#102A56">
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
 </script>
 </body>
 </html>
