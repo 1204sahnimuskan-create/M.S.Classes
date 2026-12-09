@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1d3a">
+ <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+  <title>M.S. Classes | Learn with Confidence</title>
+  <meta name="description" content="M.S. Classes, Adarsh Nagar, Jabalpur — coaching for Classes 1–10 and 11–12 Physics, Maths and Applied Maths.">
+  <style>
+    :root{--navy:#0b1d3a;--blue:#153d70;--gold:#f2bd58;--ink:#17243a;--muted:#65738a;--pale:#f3f6fb;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:rgba(11,29,58,.97);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 5px 24px #07152b22}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;font-size:1.25rem;letter-spacing:.3px}.brand span{color:var(--gold)}
+    nav{display:flex;gap:22px;align-items:center;font-size:.93rem}nav a:hover{color:var(--gold)}
+    .menu{display:none;background:none;border:1px solid #ffffff66;color:white;padding:7px 11px;border-radius:8px}
+    .hero{background:radial-gradient(circle at 80% 20%,#28558a 0,transparent 35%),linear-gradient(125deg,#08172e,#12345f);color:white;padding:88px 0 82px}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:45px;align-items:center}
+    .eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+    h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-1.5px}
+    .hero p{color:#d9e4f4;font-size:1.1rem;max-width:610px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 20px;border-radius:10px;font-weight:800;border:1px solid transparent;cursor:pointer}
+    .primary{background:var(--gold);color:#17243a}.outline{border-color:#ffffff88;color:#fff}
+    .hero-card{background:#ffffff12;border:1px solid #ffffff2c;padding:26px;border-radius:20px;backdrop-filter:blur(6px)}
+    .hero-card h3{margin:0 0 14px;color:var(--gold)}.hero-card p{font-size:.98rem;margin:8px 0}
+    section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.2;margin:8px 0;color:var(--navy)}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:25px;border:1px solid #e3e9f2;border-radius:16px;background:white;box-shadow:0 10px 30px #10294a0b}
+    .card .symbol{width:44px;height:44px;border-radius:12px;background:#eaf1fb;color:var(--blue);display:grid;place-items:center;font-size:1.25rem;font-weight:900}
+    .card h3{margin:14px 0 7px;color:var(--navy)}.card p{margin:0;color:var(--muted)}
+    .soft{background:var(--pale)}
+    .course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .course{background:#fff;border-radius:16px;padding:24px;border:1px solid #e2e9f2}
+    .course h3{color:var(--navy);margin:0 0 8px}.tag{display:inline-block;background:#eaf1fb;color:#173e70;padding:5px 10px;border-radius:20px;font-size:.78rem;font-weight:800;margin:3px 4px 3px 0}
+    .portal{background:linear-gradient(135deg,#0b1d3a,#173f70);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .portal h2{font-size:2rem;line-height:1.2;margin:5px 0 12px}.portal p{color:#d8e4f3}
+    .portal-box{background:#fff;color:var(--ink);padding:23px;border-radius:16px}
+    label{display:block;font-size:.88rem;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:9px;font:inherit;background:#fff}
+    .portal-box .btn{width:btn{width:100%;margin-top:14px;background:var(--gold);color:#17243a}
+    .small{font-size:.82rem;color:var(--muted)}.notice{font-size:.83rem;background:#fff7e7;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#57421e}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-panel{padding:26px;border-radius:16px;background:var(--pale)}
+    footer{background:#07152b;color:#d8e1ef;padding:28px 0;text-align:center;font-size:.9rem}
+    .wa{position:fixed;right:18px;bottom:18px;background:#168b55;color:white;padding:12px 17px;border-radius:50px;font-weight:800;box-shadow:0 8px 24px #0003;z-index:12}
+
+    .admin-wrap{background:#f3f6fb;border:1px solid #dce5f1;border-radius:20px;padding:24px;margin-top:26px}
+    .admin-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .stat{background:white;border:1px solid #e1e8f1;border-radius:13px;padding:16px}.stat b{display:block;font-size:1.7rem;color:#0b1d3a}
+    .admin-panel{background:#fff;border:1px solid #e1e8f1;border-radius:14px;padding:18px;margin-top:16px}
+    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-form label{margin:0}.admin-form .full{grid-column:1/-1}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-btn{border:0;border-radius:9px;padding:10px 14px;background:#102a56;color:white;font-weight:800;cursor:pointer}.admin-btn.alt{background:#e8eef7;color:#102a56}.admin-btn.danger{background:#a52b35;color:white}
+    .table-scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}th,td{text-align:left;padding:10px;border-bottom:1px solid #e7edf4;font-size:.9rem}th{background:#f3f6fb;color:#102a56}
+
+    .app-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .test-card{border:1px solid #e1e8f1;border-radius:12px;padding:14px;background:#fff;margin:10px 0}
+    .test-card h4{margin:0 0 5px;color:#102a56}.muted-line{color:#65738a;font-size:.88rem}
+    .parent-area{background:#f8fbff;border:1px solid #dce5f1;border-radius:16px;padding:18px;margin-top:20px}
+    /* Keep management and parent dashboards inside the installed PWA, not the public browser website. */
+    #admin{display:none}
+    @media (display-mode: standalone){#admin{display:block}}
+    @media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr 1fr}}
+    .admin-hidden{display:none!important}.status-pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:800}.present{background:#e4f6eb;color:#17643b}.absent{background:#fde8e8;color:#a52b35}
+    @media(max-width:760px){.admin-grid{grid-template-columns:1fr 1fr}.admin-form{grid-template-columns:1fr}.admin-form .full{grid-column:auto}.admin-wrap{padding:14px}}
+
+    @media(max-width:760px){.hero-grid,.portal,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}.menu{display:block}.nav.open nav{display:flex}.hero{padding:65px 0}.hero-card{max-width:500px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav" id="nav">
+    <a class="brand" href="#home">M.S. <span>CLASSES</span></a>
+    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu</button>
+    <nav>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a>
+      <a href="#features">Why Us</a><a href="#portal">Student Portal</a><a href="#admin">Admin Records</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Learn • Practice • Achieve</div>
+        <h1>Build Strong Concepts.<br><span style="color:var(--gold)">Create Your Future.</span></h1>
+        <p>Focused coaching, personal attention and regular practice to help every student learn with confidence.</p>
+        <div class="actions">
+          <a class="btn primary" href="#courses">Explore Courses</a>
+          <a class="btn outline" href="https://wa.me/918319453431?text=Hello%20M.S.%20Classes%2C%20I%20want%20to%20know%20about%20admissions." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>M.S. Classes</h3>
+        <p><strong>Classes 1st–10th</strong><br>All subjects</p>
+        <p><strong>Classes 11th–12th</strong><br>Physics, Mathematics & Applied Mathematics</p>
+        <p>📍 Adarsh Nagar, Jabalpur, Madhya Pradesh</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">About us</div><h2>A supportive place to learn and improve</h2><p>At M.S. Classes, we focus on clear explanations, consistent practice and individual guidance so students can progress step by step.</p></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">01</div><h3>Concept Clarity</h3><p>Understand the fundamentals instead of relying only on memorisation.</p></article>
+        <article class="card"><div class="symbol">02</div><h3>Regular Practice</h3><p>Practice sheets and revision help students strengthen what they learn.</p></article>
+        <article class="card"><div class="symbol">03</div><h3>Personal Attention</h3><p>Guidance and doubt support to help students move forward with confidence.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="courses">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our courses</div><h2>Learning support for every stage</h2><p>Choose the right academic support for your class and subject.</p></div>
+      <div class="course-grid">
+        <div class="course"><h3>Classes 1st–10th</h3><p>All subjects with focus on school learning, practice and exam preparation.</p><span class="tag">All Subjects</span><span class="tag">Regular Practice</span></div>
+        <div class="course"><h3>Classes 11th–12th</h3><p>Focused subject coaching for senior-secondary students.</p><span class="tag">Physics</span><span class="tag">Mathematics</span><span class="tag">Applied Mathematics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Why choose us</div><h2>Small steps. Strong foundations.</h2><p>A structured learning environment designed around students' academic needs.</p></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">✓</div><h3>Printed Notes</h3><p>Useful study material to support classroom learning.</p></article>
+        <article class="card"><div class="symbol">✓</div><h3>Daily Practice Sheets</h3><p>Build accuracy and confidence through consistent practice.</p></article>
+        <article class="card"><div class="symbol">✓</div><h3>Doubt Support</h3><p>Online and offline doubt support to help students stay on track.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="portal">
+    <div class="wrap">
+      <div class="portal">
+        <div>
+          <div class="eyebrow">Student resources</div>
+          <h2>Student Portal & Paid Notes</h2>
+          <p>Students can request access to paid notes. Access is activated manually after fee verification.</p>
+          <p>Keep your registered Gmail ID and payment details ready when requesting access.</p>
+        </div>
+        <div class="portal-box">
+          <h3 style="margin:0;color:var(--navy)">Request Notes Access</h3>
+          <form id="accessForm">
+            <label for="student">Student name</label><input id="student" required placeholder="Enter your full name">
+            <label for="gmail">Registered Gmail ID</label><input id="gmail" type="email" required placeholder="name@gmail.com">
+            <label for="className">Class</label>
+            <select id="className" required><option value="">Select class</option>
+              <option>1st–5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option>
+            </select>
+            <label for="notes">Notes / course required</label><input id="notes" required placeholder="e.g. Class 10 Maths">
+            <button class="btn" type="submit">Send Access Request on WhatsApp</button>
+          </form>
+          <p class="small">This form opens WhatsApp with your request. Do not enter passwords or OTPs.</p>
+        </div>
+      </div>
+      <p class="notice" style="margin-top:18px"><strong>Important:</strong> This website currently collects access requests only. It does not yet provide secure Gmail sign-in or automatically unlock files. A secure student login and protected notes library must be connected before publishing paid PDFs.</p>
+    </div>
+  </section>
+
+
+  <section class="soft" id="admin">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">App management</div><h2>Admin • Students, Attendance & Tests</h2><p>Maintain student profiles and mark daily attendance from your admin device.</p></div>
+      <div class="admin-wrap">
+        <div id="adminLoginBox">
+          <h3 style="margin-top:0;color:var(--navy)">Admin access</h3>
+          <p class="small">Create an admin PIN on this device, then use it to manage students, attendance, tests and results.</p>
+          <label for="adminPin">Admin PIN</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Enter / create PIN" autocomplete="current-password">
+          <div class="admin-actions"><button class="admin-btn" id="adminEnter">Continue</button></div>
+          <p class="notice">Important: This preview stores records only in this browser on this device. It is not cloud-synced. The local PIN and parent preview login are not secure server authentication. Do not enter highly sensitive student information until secure sign-in and database storage are connected.</p>
+          <p id="adminLoginMsg" class="small" role="status"></p>
+        </div>
+        <div id="adminApp" class="admin-hidden">
+          <div class="admin-head"><div><h3 style="margin:0;color:var(--navy)">Admin dashboard</h3><span class="small">Student register and daily attendance</span></div><div class="admin-actions"><button class="admin-btn alt" id="exportBackup">Download backup</button><button class="admin-btn alt" id="exportCsv">Export students CSV</button><button class="admin-btn danger" id="adminExit">Lock</button></div></div>
+          <div class="admin-grid"><div class="stat"><span class="small">Total students</span><b id="totalStudents">0</b></div><div class="stat"><span class="small">Active students</span><b id="activeStudents">0</b></div><div class="stat"><span class="small">Present today</span><b id="presentToday">0</b></div></div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Add / Update Student</h3>
+            <form id="studentForm" class="admin-form">
+              <label>Student name<input id="sName" required placeholder="Full name"></label>
+              <label>Class<input id="sClass" required placeholder="e.g. 8th / 11th"></label>
+              <label>Parent name<input id="sParent" placeholder="Parent / guardian"></label>
+              <label>Parent mobile<input id="sPhone" type="tel" placeholder="Mobile number"></label>
+              <label>Gmail (optional)<input id="sEmail" type="email" placeholder="student@gmail.com"></label>
+              <label>Admission date<input id="sAdmission" type="date"></label>
+              <label>Status<select id="sStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+              <label class="full">Address (optional)<input id="sAddress" placeholder="Address"></label>
+              <div class="full admin-actions"><button class="admin-btn" type="submit" id="saveStudent">Save student</button><button class="admin-btn alt" type="button" id="clearStudent">Clear form</button></div>
+            </form>
+            <p class="small" id="studentFormMsg" role="status"></p>
+          </div>
+          <div class="admin-panel"><h3 style="margin:0 0 10px;color:var(--navy)">Student register</h3><input id="studentSearch" placeholder="Search by name, ID or class"><div class="table-scroll"><table><thead><tr><th>ID</th><th>Student</th><th>Class</th><th>Parent / Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Mark daily attendance</h3>
+            <div class="admin-form"><label>Date<input type="date" id="attendanceDate"></label><label>Class<select id="attendanceClass"><option value="all">All classes</option></select></label></div>
+            <div class="table-scroll"><table><thead><tr><th>Student</th><th>Class</th><th>Attendance</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+            <div class="admin-actions"><button class="admin-btn" id="saveAttendance">Save attendance</button></div><p id="attendanceMsg" class="small" role="status"></p>
+          </div>
+          <div class="admin-panel"><h3 style="margin:0 0 12px;color:var(--navy)">Attendance report</h3><div class="admin-form"><label>From date<input type="date" id="reportFrom"></label><label>To date<input type="date" id="reportTo"></label><label>Student<select id="reportStudent"><option value="all">All students</option></select></label></div><div class="admin-actions"><button class="admin-btn alt" id="makeReport">Show report</button><button class="admin-btn alt" id="exportAttendance">Download attendance CSV</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Upcoming tests • Create schedule</h3>
+            <form id="testForm" class="admin-form">
+              <label>Test title<input id="tTitle" required placeholder="e.g. Chapter Test 1"></label>
+              <label>Class<select id="tClass" required><option value="">Select class</option></select></label>
+              <label>Subject<input id="tSubject" required placeholder="Mathematics / Science"></label>
+              <label>Test date<input id="tDate" type="date" required></label>
+              <label>Time<input id="tTime" placeholder="e.g. 4:00 PM"></label>
+              <label>Maximum marks<input id="tMax" type="number" min="1" required placeholder="40"></label>
+              <label class="full">Syllabus / chapters<textarea id="tSyllabus" rows="2"></textarea></label>
+              <div class="full admin-actions"><button class="admin-btn" type="submit">Publish test in app</button></div>
+            </form><div id="adminTestList"></div>
+          </div>
+          <div class="admin-panel">
+            <h3 style="margin:0 0 12px;color:var(--navy)">Test results & checked answer copies</h3>
+            <p class="small">Upload checked copies to a private Google Drive folder and paste the share link. Restrict access to the correct parent/student Gmail.</p>
+            <form id="resultForm" class="admin-form">
+              <label>Student<select id="rStudent" required><option value="">Select student</option></select></label>
+              <label>Test<select id="rTest" required><option value="">Select test</option></select></label>
+              <label>Marks obtained<input id="rMarks" type="number" min="0" required></label>
+              <label>Maximum marks<input id="rMax" type="number" min="1" required></label>
+              <label class="full">Teacher remarks<textarea id="rRemarks" rows="2"></textarea></label>
+              <label class="full">Private checked-copy link<input id="rCopy" type="url" placeholder="https://drive.google.com/..."></label>
+              <div class="full admin-actions"><button class="admin-btn" type="submit">Save result</button></div>
+            </form><div id="adminResultList"></div>
+          </div>
+        </div>
+          <div class="parent-area">
+            <h3 style="margin:0;color:var(--navy)">Parent / Student App Preview</h3>
+            <p class="small">Preview only: Student ID + last 4 digits of registered parent mobile number.</p>
+            <div class="admin-form">
+              <label>Student ID<input id="parentStudentId" placeholder="Student ID"></label>
+              <label>Parent mobile – last 4 digits<input id="parentMobilePin" inputmode="numeric" maxlength="4" placeholder="1234"></label>
+            </div>
+            <div class="admin-actions"><button class="admin-btn" id="parentPreviewLogin">Open parent dashboard</button><button class="admin-btn alt" id="parentPreviewLogout">Close</button></div>
+            <div id="parentDashboard" class="admin-hidden"></div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let's plan your learning journey</h2><p>Contact M.S. Classes for course details and admission enquiries.</p></div>
+      <div class="contact-grid">
+        <div class="contact-panel"><h3 style="margin-top:0;color:var(--navy)">Contact details</h3><p>📍 149/A, Adarsh Nagar, Jabalpur, Madhya Pradesh</p><p>📞 <a href="tel:+918319453431">8319453431</a></p><p>💬 <a href="https://wa.me/918319453431" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+        <div class="contact-panel"><h3 style="margin-top:0;color:var(--navy)">Send an enquiry</h3><p>Tell us which class and subject you need help with. We will guide you about the available batch.</p><a class="btn primary" style="background:var(--navy);color:white" href="https://wa.me/918319453431?text=Hello%20M.S.%20Classes%2C%20I%20would%20like%20to%20enquire%20about%20classes." target="_blank" rel="noopener">Message M.S. Classes</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> M.S. Classes • Adarsh Nagar, Jabalpur • Learn with Confidence</div></footer>
+<a class="wa" href="https://wa.me/918319453431" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('accessForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name=document.getElementById('student').value.trim();
+    const gmail=document.getElementById('gmail').value.trim();
+    const cls=document.getElementById('className').value;
+    const notes=document.getElementById('notes').value.trim();
+    const msg=`Hello M.S. Classes, I want to request paid notes access.%0AStudent: ${encodeURIComponent(name)}%0AGmail: ${encodeURIComponent(gmail)}%0AClass: ${encodeURIComponent(cls)}%0ANotes required: ${encodeURIComponent(notes)}%0APlease share the fee verification process.`;
+    window.open('https://wa.me/918319453431?text='+msg,'_blank','noopener');
+  });
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+
+<script>
+(()=>{
+ const DBKEY='msclasses_admin_records_v1', PINKEY='msclasses_admin_pin_v1';
+ const $=id=>document.getElementById(id); let editingId=null;
+ const today=()=>new Date().toLocaleDateString('en-CA');
+ const read=()=>{try{const d=JSON.parse(localStorage.getItem(DBKEY))||{};return {students:d.students||[],attendance:d.attendance||[],tests:d.tests||[],results:d.results||[]}}catch(e){return {students:[],attendance:[],tests:[],results:[]}}};
+ const write=d=>localStorage.setItem(DBKEY,JSON.stringify(d));
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const download=(name,content,type)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)};
+ const csv=rows=>rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ function refresh(){const d=read(),active=d.students.filter(s=>s.status==='Active'),date=$('attendanceDate').value||today(),todayRows=d.attendance.filter(a=>a.date===date);$('totalStudents').textContent=d.students.length;$('activeStudents').textContent=active.length;$('presentToday').textContent=todayRows.filter(a=>a.status==='Present').length;
+  const q=$('studentSearch').value.toLowerCase();$('studentRows').innerHTML=d.students.filter(s=>(s.name+' '+s.id+' '+s.className).toLowerCase().includes(q)).map(s=>`<tr><td>${safe(s.id)}</td><td>${safe(s.name)}</td><td>${safe(s.className)}</td><td>${safe(s.parent)}<br>${safe(s.phone)}</td><td>${safe(s.status)}</td><td><button class="admin-btn alt" data-edit="${safe(s.id)}">Edit</button> <button class="admin-btn danger" data-delete="${safe(s.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No students added yet.</td></tr>';
+  const classes=[...new Set(d.students.map(s=>s.className).filter(Boolean))].sort();const old=$('attendanceClass').value;$('attendanceClass').innerHTML='<option value="all">All classes</option>'+classes.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join('');if(classes.includes(old))$('attendanceClass').value=old;
+  const oldStudent=$('reportStudent').value;$('reportStudent').innerHTML='<option value="all">All students</option>'+d.students.map(s=>`<option value="${safe(s.id)}">${safe(s.name)} (${safe(s.id)})</option>`).join('');$('reportStudent').value=oldStudent||'all';
+  const oldTC=$('tClass').value;$('tClass').innerHTML='<option value="">Select class</option>'+classes.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join('');if(classes.includes(oldTC))$('tClass').value=oldTC;
+  const oldRS=$('rStudent').value;$('rStudent').innerHTML='<option value="">Select student</option>'+d.students.filter(s=>s.status==='Active').map(s=>`<option value="${safe(s.id)}">${safe(s.name)} (${safe(s.id)})</option>`).join('');if(d.students.some(s=>s.id===oldRS))$('rStudent').value=oldRS;
+  const oldRT=$('rTest').value;$('rTest').innerHTML='<option value="">Select test</option>'+d.tests.map(t=>`<option value="${safe(t.id)}">${safe(t.title)} – ${safe(t.className)} (${safe(t.date)})</option>`).join('');if(d.tests.some(t=>t.id===oldRT))$('rTest').value=oldRT;
+  $('adminTestList').innerHTML='<h4>Published tests</h4>'+d.tests.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<div class="test-card"><b>${safe(t.title)}</b> • ${safe(t.className)}<div class="muted-line">${safe(t.subject)} | ${safe(t.date)} ${safe(t.time)} | ${safe(t.max)} marks</div><div>${safe(t.syllabus)}</div><button class="admin-btn danger" data-deltest="${safe(t.id)}">Delete</button></div>`).join('')||'<p class="small">No tests published yet.</p>';
+  $('adminResultList').innerHTML='<h4>Saved results</h4>'+d.results.slice().reverse().map(r=>{const st=d.students.find(x=>x.id===r.studentId)||{};const te=d.tests.find(x=>x.id===r.testId)||{};return `<div class="test-card"><b>${safe(st.name||r.studentId)}</b> • ${safe(te.title||'Test')}<div class="muted-line">${safe(r.marks)} / ${safe(r.max)} marks</div></div>`}).join('')||'<p class="small">No results saved yet.</p>';
+
+  const cls=$('attendanceClass').value;const filtered=active.filter(s=>cls==='all'||s.className===cls);$('attendanceRows').innerHTML=filtered.map(s=>{const a=d.attendance.find(x=>x.studentId===s.id&&x.date===date);return `<tr><td>${safe(s.name)}</td><td>${safe(s.className)}</td><td><select data-att="${safe(s.id)}"><option value="">Not marked</option><option ${a?.status==='Present'?'selected':''}>Present</option><option ${a?.status==='Absent'?'selected':''}>Absent</option></select></td></tr>`}).join('')||'<tr><td colspan="3">No active students in this class. Add students first.</td></tr>';
+ }
+ function clearForm(){editingId=null;$('studentForm').reset();$('sAdmission').value=today();$('saveStudent').textContent='Save student'}
+ $('adminEnter').addEventListener('click',()=>{const pin=$('adminPin').value.trim(),saved=localStorage.getItem(PINKEY);if(!pin){$('adminLoginMsg').textContent='Please enter a PIN.';return}if(!saved){if(pin.length<6){$('adminLoginMsg').textContent='Please create a PIN of at least 6 characters.';return}localStorage.setItem(PINKEY,pin);$('adminLoginMsg').textContent='PIN created on this device.'}else if(pin!==saved){$('adminLoginMsg').textContent='Incorrect PIN. Try again.';return}$('adminLoginBox').classList.add('admin-hidden');$('adminApp').classList.remove('admin-hidden');$('adminPin').value='';$('attendanceDate').value=today();$('sAdmission').value=today();refresh()});
+ $('adminExit').addEventListener('click',()=>{$('adminApp').classList.add('admin-hidden');$('adminLoginBox').classList.remove('admin-hidden');clearForm()});
+ $('studentForm').addEventListener('submit',e=>{e.preventDefault();const d=read(),record={id:editingId||('MS'+Date.now().toString().slice(-7)),name:$('sName').value.trim(),className:$('sClass').value.trim(),parent:$('sParent').value.trim(),phone:$('sPhone').value.trim(),email:$('sEmail').value.trim(),admission:$('sAdmission').value,status:$('sStatus').value,address:$('sAddress').value.trim()};if(editingId){d.students=d.students.map(s=>s.id===editingId?record:s)}else d.students.push(record);write(d);$('studentFormMsg').textContent='Student record saved.';clearForm();refresh()});
+ $('clearStudent').addEventListener('click',clearForm);$('studentSearch').addEventListener('input',refresh);$('attendanceClass').addEventListener('change',refresh);$('attendanceDate').addEventListener('change',refresh);
+ $('studentRows').addEventListener('click',e=>{const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;const d=read(),s=d.students.find(x=>x.id===id);if(e.target.dataset.edit){editingId=id;$('sName').value=s.name;$('sClass').value=s.className;$('sParent').value=s.parent;$('sPhone').value=s.phone;$('sEmail').value=s.email;$('sAdmission').value=s.admission;$('sStatus').value=s.status;$('sAddress').value=s.address;$('saveStudent').textContent='Update student';window.scrollTo({top:$('studentForm').getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'})}else if(confirm('Delete this student and their attendance history?')){d.students=d.students.filter(x=>x.id!==id);d.attendance=d.attendance.filter(x=>x.studentId!==id);write(d);refresh()}});
+ $('saveAttendance').addEventListener('click',()=>{const d=read(),date=$('attendanceDate').value;if(!date){$('attendanceMsg').textContent='Please select a date.';return}document.querySelectorAll('[data-att]').forEach(el=>{const id=el.dataset.att;d.attendance=d.attendance.filter(a=>!(a.studentId===id&&a.date===date));if(el.value)d.attendance.push({studentId:id,date,status:el.value})});write(d);$('attendanceMsg').textContent='Attendance saved for '+date+'.';refresh()});
+ $('makeReport').addEventListener('click',()=>{const d=read(),from=$('reportFrom').value,to=$('reportTo').value,id=$('reportStudent').value;const rows=d.attendance.filter(a=>(!from||a.date>=from)&&(!to||a.date<=to)&&(id==='all'||a.studentId===id)).sort((a,b)=>b.date.localeCompare(a.date));$('reportRows').innerHTML=rows.map(a=>{const s=d.students.find(x=>x.id===a.studentId)||{};return `<tr><td>${safe(a.date)}</td><td>${safe(s.name||'Deleted student')}</td><td>${safe(s.className||'')}</td><td><span class="status-pill ${a.status==='Present'?'present':'absent'}">${safe(a.status)}</span></td></tr>`}).join('')||'<tr><td colspan="4">No attendance records for this filter.</td></tr>'});
+ $('exportCsv').addEventListener('click',()=>{const d=read();download('MS-Classes-Students.csv',csv([['ID','Name','Class','Parent','Phone','Email','Admission','Status','Address'],...d.students.map(s=>[s.id,s.name,s.className,s.parent,s.phone,s.email,s.admission,s.status,s.address])]),'text/csv')});
+ $('exportAttendance').addEventListener('click',()=>{const d=read();download('MS-Classes-Attendance.csv',csv([['Date','Student ID','Student','Class','Status'],...d.attendance.map(a=>{const s=d.students.find(x=>x.id===a.studentId)||{};return [a.date,a.studentId,s.name,s.className,a.status]})]),'text/csv')});
+
+ $('testForm').addEventListener('submit',e=>{e.preventDefault();const d=read();d.tests.push({id:'T'+Date.now(),title:$('tTitle').value.trim(),className:$('tClass').value,subject:$('tSubject').value.trim(),date:$('tDate').value,time:$('tTime').value.trim(),max:$('tMax').value,syllabus:$('tSyllabus').value.trim()});write(d);$('testForm').reset();refresh()});
+ $('adminTestList').addEventListener('click',e=>{const id=e.target.dataset.deltest;if(!id)return;if(confirm('Delete this test?')){const d=read();d.tests=d.tests.filter(t=>t.id!==id);d.results=d.results.filter(r=>r.testId!==id);write(d);refresh()}});
+ $('resultForm').addEventListener('submit',e=>{e.preventDefault();const d=read(),marks=Number($('rMarks').value),max=Number($('rMax').value),link=$('rCopy').value.trim();if(marks>max){alert('Marks cannot exceed maximum marks.');return}if(link&&!/^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test(link)){alert('Use a Google Drive / Docs HTTPS link.');return}d.results.push({id:'R'+Date.now(),studentId:$('rStudent').value,testId:$('rTest').value,marks,max,remarks:$('rRemarks').value.trim(),copyLink:link});write(d);$('resultForm').reset();refresh()});
+ $('parentPreviewLogin').addEventListener('click',()=>{const d=read(),id=$('parentStudentId').value.trim(),pin=$('parentMobilePin').value.trim(),st=d.students.find(s=>s.id.toLowerCase()===id.toLowerCase()&&s.status==='Active');if(!st||!st.phone||st.phone.replace(/\D/g,'').slice(-4)!==pin||pin.length!==4){alert('Student ID or parent mobile digits do not match.');return}const tests=d.tests.filter(t=>t.className===st.className&&t.date>=new Date().toLocaleDateString('en-CA')).sort((a,b)=>a.date.localeCompare(b.date)),results=d.results.filter(r=>r.studentId===st.id).reverse();$('parentDashboard').classList.remove('admin-hidden');$('parentDashboard').innerHTML=`<div class="admin-panel"><h3 style="color:var(--navy)">Welcome, ${safe(st.parent||'Parent')}</h3><p><b>Student:</b> ${safe(st.name)} • ${safe(st.className)} • ${safe(st.id)}</p><h4>Upcoming tests</h4>${tests.map(t=>`<div class="test-card"><b>${safe(t.title)}</b><div class="muted-line">${safe(t.subject)} | ${safe(t.date)} ${safe(t.time)} | ${safe(t.max)} marks</div><div>${safe(t.syllabus)}</div></div>`).join('')||'<p class="small">No upcoming tests.</p>'}<h4>Test results & checked copies</h4>${results.map(r=>{const t=d.tests.find(x=>x.id===r.testId)||{};return `<div class="test-card"><b>${safe(t.title||'Test')}</b><div class="muted-line">${safe(r.marks)} / ${safe(r.max)} marks (${r.max?Math.round(r.marks/r.max*100):0}%)</div><p>${safe(r.remarks)}</p>${r.copyLink?`<a class="admin-btn" href="${safe(r.copyLink)}" target="_blank" rel="noopener">Open checked test copy</a>`:'<span class="small">Checked copy not available yet.</span>'}</div>`}).join('')||'<p class="small">No results published yet.</p>'}</div>`});
+ $('parentPreviewLogout').addEventListener('click',()=>{$('parentDashboard').classList.add('admin-hidden');$('parentDashboard').innerHTML='';$('parentStudentId').value='';$('parentMobilePin').value=''});
+
+ $('exportBackup').addEventListener('click',()=>download('MS-Classes-Records-Backup.json',JSON.stringify(read(),null,2),'application/json'));
+ clearForm();
+})();
+</script>
+
+</body>
+</html>
